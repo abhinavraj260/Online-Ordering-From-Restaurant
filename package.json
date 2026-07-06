@@ -1,0 +1,22 @@
+{
+  "name": "tea-bench-ordering-system",
+  "version": "1.0.0",
+  "description": "Tea Bench online ordering system using HTML, CSS, JavaScript, Node.js, and MySQL.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node --check server.js && node --check app.js"
+  },
+  "dependencies": {
+    "mysql2": "^3.15.3"
+  },
+  "keywords": [
+    "restaurant",
+    "ordering",
+    "node",
+    "full-stack"
+  ],
+  "author": "",
+  "license": "MIT"
+}

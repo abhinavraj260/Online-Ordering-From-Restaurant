@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tea Bench Owner Panel</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="admin-body">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Tea Bench customer website">
+        <img class="brand-logo" src="assets/tea-bench-logo.jpg" alt="Tea Bench logo">
+        <span>
+          <strong>Tea Bench</strong>
+          <small>Owner panel</small>
+        </span>
+      </a>
+      <nav aria-label="Admin navigation">
+        <a href="/">Customer site</a>
+      </nav>
+      <button class="cart-pill hidden" type="button" id="logoutButton">
+        <span>Logout</span>
+      </button>
+    </header>
+
+    <main class="admin-shell">
+      <section class="section login-section" id="loginSection">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Owner access</p>
+            <h1>Tea Bench Admin</h1>
+          </div>
+          <p>Login to manage orders, menu availability, and live sales.</p>
+        </div>
+        <form class="checkout-form login-form" id="loginForm">
+          <label>
+            <span>Username</span>
+            <input required name="username" autocomplete="username" placeholder="owner">
+          </label>
+          <label>
+            <span>Password</span>
+            <input required name="password" type="password" autocomplete="current-password" placeholder="Password">
+          </label>
+          <button class="submit-order" type="submit">Login</button>
+          <p class="order-message" id="loginMessage" role="status"></p>
+        </form>
+      </section>
+
+      <section class="section dashboard hidden" id="adminPanel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Restaurant owner panel</p>
+            <h1>Manage Tea Bench</h1>
+          </div>
+          <p>Orders and menu changes here update the customer website through the backend.</p>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="dashboard-panel">
+            <span>Today</span>
+            <strong id="todayOrders">0 orders</strong>
+            <p id="todayRevenue">Rs. 0 revenue retained by restaurant</p>
+          </article>
+          <article class="dashboard-panel">
+            <span>Commission saved</span>
+            <strong id="commissionSaved">Rs. 0</strong>
+            <p>Estimated compared with a 25% marketplace fee</p>
+          </article>
+          <article class="dashboard-panel">
+            <span>Monthly plan</span>
+            <strong id="monthlyPlan">Rs. 2,499</strong>
+            <p>Maintenance, hosting checks, and support</p>
+          </article>
+          <article class="dashboard-panel order-feed">
+            <span>Latest orders</span>
+            <ul id="orderFeed"></ul>
+          </article>
+          <article class="dashboard-panel owner-tools">
+            <span>Menu manager</span>
+            <h3>Add item</h3>
+            <form id="addItemForm" class="admin-form">
+              <input required name="name" placeholder="Item name">
+              <input required name="price" type="number" min="1" placeholder="Price">
+              <select name="category">
+                <option value="bun-maska">Bun Maska</option>
+                <option value="pasta">Pasta</option>
+                <option value="maggi">Maggi</option>
+                <option value="ramen">Ramen</option>
+                <option value="fries">Fries</option>
+                <option value="soup">Soup</option>
+                <option value="eggs">Eggs</option>
+                <option value="sandwich">Sandwich</option>
+              </select>
+              <input name="image" placeholder="Image URL">
+              <textarea name="description" placeholder="Short description"></textarea>
+              <button type="submit">Add to menu</button>
+            </form>
+          </article>
+          <article class="dashboard-panel owner-tools">
+            <span>Availability</span>
+            <h3>Live menu items</h3>
+            <ul class="menu-admin-list" id="menuAdminList"></ul>
+          </article>
+        </div>
+        <p class="api-status" id="apiStatus" role="status">Login to connect to backend.</p>
+      </section>
+    </main>
+
+    <script src="admin.js"></script>
+  </body>
+</html>
